@@ -306,8 +306,10 @@ MCP 图标与 `websiteUrl` 会自动使用 `http://host:port`，默认不需要�
 `pnpm build`，再构建 Docker 镜像。Dockerfile 是多阶段 Node 24 镜像：构建阶段用冻结
 lockfile 安装依赖、运行 `pnpm build`（生成词库并校验客户端包不含词库）；运行阶段只用
 `pnpm install --prod --frozen-lockfile` 安装生产依赖，复制 `build/`、`data/lexicon.json`、
-`LICENSE/NOTICE.md` 和 ECDICT 许可证，以 `node` 用户运行，监听 3000 端口，健康检查
-`/healthz`。tag 有 `latest`、`sha-xxxx`，打 `v*` 标签时还会推送语义化版本。
+`LICENSE/NOTICE.md` 和 ECDICT 许可证，以 `node` 用户运行。默认监听 3000 端口，但运行时
+`PORT` 可以覆盖它（例如 Coolify 的 Docker Image 资源会注入 `PORT=80`）；镜像健康检查会跟随
+运行时 `PORT` 访问 `/healthz`，不会写死端口。tag 有 `latest`、`sha-xxxx`，打 `v*` 标签时还会
+推送语义化版本。
 
 公开 HTTPS 部署必须把 `ORIGIN` 和/或 `MCP_PUBLIC_URL` 设为公开 origin（例如
 `https://words.example.com`），并把 `MCP_ALLOWED_HOSTS` / `MCP_ALLOWED_ORIGINS` 设成客户端实际
