@@ -115,6 +115,7 @@
 	font-weight: 600;
 	line-height: 1;
 	cursor: pointer;
+	transition: background-color 160ms ease;
 }
 .search-button:focus-visible {
 	outline: 2px solid var(--focus);
@@ -122,7 +123,19 @@
 }
 .search-button:disabled {
 	cursor: progress;
-	opacity: 0.65;
+}
+/* Loading is carried by the background only, so the label and width stay put. */
+.search-button.is-loading {
+	background: color-mix(in srgb, var(--btn-bg) 74%, var(--bg));
+	animation: query-breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes query-breathe {
+	from {
+		background-color: color-mix(in srgb, var(--btn-bg) 74%, var(--bg));
+	}
+	to {
+		background-color: color-mix(in srgb, var(--btn-bg) 66%, var(--bg));
+	}
 }
 
 .card {
@@ -273,5 +286,12 @@
 @media (prefers-reduced-motion: reduce) {
 	* {
 		scroll-behavior: auto !important;
+	}
+	.search-button {
+		transition: none;
+	}
+	.search-button.is-loading {
+		animation: none;
+		background: color-mix(in srgb, var(--btn-bg) 70%, var(--bg));
 	}
 }

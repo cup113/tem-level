@@ -136,8 +136,12 @@
 			bind:value={word}
 			oninput={clearNotice}
 		/>
-		<button type="submit" class="search-button" disabled={loading}>
-			{loading ? '查询中…' : '查询'}
+		<button
+			type="submit"
+			class={['search-button', { 'is-loading': loading }]}
+			disabled={loading}
+		>
+			查询
 		</button>
 	</form>
 
