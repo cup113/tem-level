@@ -143,7 +143,7 @@ describe('MCP protocol over real HTTP with the official v2 client', () => {
 		const info = client.getServerVersion();
 		expect(info).toMatchObject({
 			name: 'tem-level',
-			version: '0.1.0',
+			version: '0.2.0',
 			title: 'CET / TEM 词级查询',
 			websiteUrl: `http://${hostHeader(server)}/`,
 			icons: expectedIcon(server)

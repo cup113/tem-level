@@ -344,6 +344,7 @@ request URL、图标或 `websiteUrl` 仍指向本地。若放在反向代理后�
 | [Dockerfile](Dockerfile) | Node 24 多阶段镜像 |
 | [compose.yaml](compose.yaml) | 一条 `docker compose up -d --build`，8080 → 3000 |
 | [.github/workflows/docker.yml](.github/workflows/docker.yml) | 测试、类型检查、构建后构建并推送 `ghcr.io/cup113/tem-level` |
+| [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 
 ## 安全说明
 

@@ -1,6 +1,6 @@
 {
   "name": "tem-level",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "CET4/CET6/TEM4/TEM8 word-level lookup with definitions and COCA ranks. SvelteKit app, JSON API and read-only MCP endpoint.",
   "license": "Apache-2.0",
