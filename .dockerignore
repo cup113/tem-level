@@ -1,9 +1,14 @@
 .git
-.gitignore
 .github
+.gitignore
+.svelte-kit
+build
 data
 node_modules
+.cache
 rounds
-*.md
+docs
+tests
+*.log
 Dockerfile
 .dockerignore

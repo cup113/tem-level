@@ -1,7 +1,8 @@
 {
   "name": "tem-level",
   "version": "0.1.0",
-  "description": "Word in, TEM4/TEM8/TEM8+ level + definition + COCA rank out. Static page, Docker image.",
+  "private": true,
+  "description": "CET4/CET6/TEM4/TEM8 word-level lookup with definitions and COCA ranks. SvelteKit app, JSON API and read-only MCP endpoint.",
   "license": "Apache-2.0",
   "type": "module",
   "homepage": "https://github.com/cup113/tem-level",
@@ -12,9 +13,41 @@
   "bugs": {
     "url": "https://github.com/cup113/tem-level/issues"
   },
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "node scripts/build-data.mjs",
-    "verify": "node scripts/verify.mjs",
-    "check": "node scripts/build-data.mjs && node scripts/verify.mjs"
+    "dev": "node scripts/build-data.mjs && vite dev",
+    "build": "node scripts/build-data.mjs && vite build && node scripts/verify-client.mjs",
+    "preview": "vite preview",
+    "start": "node build",
+    "build:data": "node scripts/build-data.mjs",
+    "fetch:ecdict": "node scripts/fetch-ecdict.mjs",
+    "check": "node scripts/build-data.mjs && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "pretest": "node scripts/build-data.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.10.0",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

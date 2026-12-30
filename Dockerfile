@@ -1,22 +1,39 @@
 # syntax=docker/dockerfile:1
-# Two stages: Node parses the two source lists, nginx serves the static page.
-FROM node:22-alpine AS build
+# Multi-stage Node 24 image. The lexicon is generated at build time from the
+# vendored sources, then only the built server, its data and production
+# dependencies are copied into the runtime stage.
+
+FROM node:24-alpine AS base
+RUN npm install -g pnpm@12.31.0
 WORKDIR /app
 
-COPY package.json ./
-COPY scripts ./scripts
-COPY lib ./lib
-COPY sources ./sources
+FROM base AS deps
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-RUN node scripts/build-data.mjs && node scripts/verify.mjs
+FROM deps AS build
+COPY . .
+RUN pnpm build
 
-FROM nginx:1.27-alpine
+FROM base AS prod-deps
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --prod --frozen-lockfile
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html app.js styles.css /usr/share/nginx/html/
-COPY lib /usr/share/nginx/html/lib
-COPY --from=build /app/data /usr/share/nginx/html/data
+FROM base AS runtime
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3000
+WORKDIR /app
+RUN mkdir -p data sources
 
-EXPOSE 80
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
-  CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build /app/build ./build
+COPY --from=build /app/data/lexicon.json ./data/lexicon.json
+COPY package.json LICENSE NOTICE.md ./
+COPY sources/ECDICT.LICENSE ./sources/ECDICT.LICENSE
+
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:3000/healthz || exit 1
+CMD ["node", "build"]

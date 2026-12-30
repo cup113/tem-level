@@ -1,0 +1,51 @@
+{
+  "dataset": "ECDICT",
+  "repository": "https://github.com/skywind3000/ECDICT",
+  "commit": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+  "upstream": {
+    "file": "ecdict.csv",
+    "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/ecdict.csv",
+    "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+    "bytes": 66009548
+  },
+  "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/LICENSE",
+    "sha256": "f8552dd246f61a4e064569eae6194a01c6b3d63b03bf27c6ca863593c549ed0f",
+    "vendoredAs": "ECDICT.LICENSE"
+  },
+  "filter": {
+    "rule": "Keep only rows whose tag column contains cet4 or cet6 as whitespace-separated tokens.",
+    "columns": [
+      "word",
+      "phonetic",
+      "definition",
+      "translation",
+      "pos",
+      "collins",
+      "oxford",
+      "tag",
+      "bnc",
+      "frq",
+      "exchange",
+      "detail",
+      "audio"
+    ],
+    "rows": 5805,
+    "cet4Rows": 3849,
+    "cet6Rows": 5407,
+    "cet4AndCet6Rows": 3451
+  },
+  "vendored": {
+    "file": "ecdict-cet4-cet6.csv",
+    "sha256": "637bbfd975256777aa86eb2bccbc85577dfc163a11f67be57784d56a5306d66b",
+    "bytes": 1654636,
+    "encoding": "utf-8",
+    "lineEnding": "LF",
+    "header": true,
+    "quoting": "CSV minimal quoting (RFC 4180 escaping)"
+  },
+  "regenerate": "pnpm fetch:ecdict",
+  "note": "The 66 MB upstream file is not vendored. The fetch/filter script verifies the pinned commit file by SHA-256, then writes this 5,805-row subset and verifies its own SHA-256."
+}

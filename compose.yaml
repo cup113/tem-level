@@ -1,7 +1,26 @@
 services:
   tem-level:
     image: ghcr.io/cup113/tem-level:latest
+    build:
+      context: .
     container_name: tem-level
     ports:
-      - "8080:80"
+      - "8080:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      # Local compose serves HTTP at http://localhost:8080. Public HTTPS
+      # deployments must override ORIGIN (and/or MCP_PUBLIC_URL) to the public origin:
+      #   ORIGIN=https://words.example.com
+      #   MCP_PUBLIC_URL=https://words.example.com
+      ORIGIN: ${ORIGIN:-http://localhost:8080}
+      # For a public hostname, override both in the shell or a .env file:
+      #   MCP_ALLOWED_HOSTS=words.example.com
+      #   MCP_ALLOWED_ORIGINS=words.example.com
+      # And optionally the public origin used for MCP icons/websiteUrl:
+      #   MCP_PUBLIC_URL=https://words.example.com
+      # Hostnames only; ports and schemes are ignored. Defaults are localhost safe.
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-localhost,127.0.0.1}
+      MCP_PUBLIC_URL: ${MCP_PUBLIC_URL:-}
     restart: unless-stopped
